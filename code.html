@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN TOPPER - Unacademy</title>
+    <script>
+        (function() {
+            const params = new URLSearchParams(location.search);
+            if (params.get("header") === "none") {
+                document.documentElement.classList.add("hide-header");
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f6f8;
+            --surface: #ffffff;
+            --surface2: #f8fafc;
+            --border: #e2e8f0;
+            --border2: #cbd5e1;
+            --accent: #f59e0b;
+            --adim: rgba(245, 158, 11, 0.12);
+            --accent2: #3b82f6;
+            --a2dim: rgba(59, 130, 246, 0.12);
+            --accent3: #d97706;
+            --green: #10b981;
+            --text: #0f172a;
+            --muted: #64748b;
+            --soft: #475569;
+            --card: #ffffff;
+            --card-hover: #fffbeb;
+            --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hide-header header { display: none; }
+        .hide-header #main { min-height: 100vh; padding-top: 32px; }
+
+        #sbo {
+            position: fixed; inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 200; opacity: 0;
+            pointer-events: none; transition: opacity .3s;
+        }
+        #sbo.active { opacity: 1; pointer-events: all; }
+
+        #sb {
+            position: fixed; top: 0; left: 0;
+            width: 300px; height: 100%;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            z-index: 300; transform: translateX(-100%);
+            transition: transform .35s cubic-bezier(.4,0,.2,1);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        #sb::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent3));
+        }
+        #sb.open { transform: translateX(0); box-shadow: 12px 0 40px rgba(0,0,0,.1); }
+
+        .sb-logo {
+            padding: 28px 24px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 16px;
+        }
+        .brand-img {
+            width: 48px; height: 48px; border-radius: 12px;
+            object-fit: cover; border: 2px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        .brand-text { display: flex; flex-direction: column; }
+        .sb-logo h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem; letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 2px; line-height: 1;
+        }
+        .sb-logo p { font-size: .7rem; color: var(--muted); letter-spacing: 1px; font-weight: 600; }
+
+        .sb-nav { padding: 16px 0; }
+        .sb-lnk, .sb-tg {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 24px; color: var(--soft);
+            text-decoration: none; font-size: 1rem; font-weight: 600;
+            letter-spacing: .5px; cursor: pointer; transition: all .2s;
+            border-left: 4px solid transparent;
+        }
+        .sb-lnk:hover, .sb-lnk.active {
+            color: var(--accent3); border-left-color: var(--accent);
+            background: var(--card-hover);
+        }
+        .sb-tg:hover {
+            color: #0ea5e9; border-left-color: #0ea5e9;
+            background: rgba(14,165,233,.08);
+        }
+        .sb-lnk svg, .sb-tg svg { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 2.5px; }
+        .sb-badge {
+            margin-left: auto; background: var(--accent); color: #fff;
+            font-size: .75rem; font-weight: 700; padding: 2px 8px;
+            border-radius: 20px; min-width: 24px; text-align: center;
+        }
+        .sb-div { height: 1px; background: var(--border); margin: 12px 24px; }
+
+        header {
+            position: sticky; top: 0;
+            background: rgba(255,255,255,.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100; padding: 0 20px;
+        }
+        .hi {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; height: 70px; gap: 20px;
+        }
+        #hbg {
+            background: none; border: none; cursor: pointer;
+            padding: 8px; display: flex; flex-direction: column;
+            gap: 5px; flex-shrink: 0;
+        }
+        #hbg span {
+            display: block; width: 24px; height: 3px;
+            background: var(--text); border-radius: 3px; transition: all .3s;
+        }
+        #hbg:hover span { background: var(--accent); }
+
+        .hb { flex: 1; display: flex; align-items: center; gap: 14px; }
+        .hb-logo {
+            width: 36px; height: 36px; border-radius: 8px;
+            object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .hb-text { display: flex; flex-direction: column; }
+        .hb h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.65rem; letter-spacing: 4px;
+            color: var(--text); line-height: 1;
+        }
+        .hb p { font-size: .65rem; color: var(--muted); letter-spacing: 1.5px; font-weight: 600; }
+
+        #main {
+            max-width: 1200px; margin: 0 auto;
+            padding: 32px 20px; min-height: calc(100vh - 70px);
+            position: relative; z-index: 1;
+        }
+
+        .sw { position: relative; margin-bottom: 32px; }
+        .sw input {
+            width: 100%; background: var(--surface);
+            border: 2px solid var(--border); color: var(--text);
+            padding: 16px 50px; border-radius: 16px;
+            font-size: 1.05rem; font-family: 'Rajdhani', sans-serif;
+            font-weight: 600; outline: none; transition: all .25s;
+            box-shadow: var(--shadow-sm);
+        }
+        .sw input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+            background: var(--surface);
+        }
+        .sw input::placeholder { color: var(--border2); font-weight: 500; }
+        .sil {
+            position: absolute; left: 18px; top: 50%;
+            transform: translateY(-50%); color: var(--muted); pointer-events: none;
+        }
+        .scl {
+            position: absolute; right: 18px; top: 50%;
+            transform: translateY(-50%); background: none; border: none;
+            color: var(--muted); cursor: pointer; font-size: 1.1rem;
+            padding: 6px; display: none; border-radius: 50%;
+        }
+        .scl:hover { background: var(--bg); color: var(--text); }
+        .scl.vis { display: block; }
+
+        .slb {
+            font-size: .75rem; font-weight: 700; letter-spacing: 3px;
+            color: var(--muted); text-transform: uppercase;
+            margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+        }
+        .slb::after { content: ''; flex: 1; height: 2px; background: var(--border); border-radius: 2px; }
+
+        .gg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .gc {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 20px; cursor: pointer;
+            transition: all .25s; position: relative; overflow: hidden;
+            min-height: 85px; display: flex; align-items: center; gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .gc::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--card-hover), transparent);
+            opacity: 0; transition: opacity .25s;
+        }
+        .gc::after {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--accent3));
+            border-radius: 16px 0 0 16px; opacity: 0; transition: opacity .25s;
+        }
+        .gc:hover {
+            border-color: var(--accent); transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .gc:hover::before, .gc:hover::after { opacity: 1; }
+        .gi { font-size: 1.6rem; flex-shrink: 0; z-index: 2; }
+        .gc span { font-size: 1rem; font-weight: 700; line-height: 1.3; z-index: 2; color: var(--text); }
+
+        .tg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .tc {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 20px; cursor: pointer;
+            display: flex; align-items: center; gap: 16px;
+            transition: all .25s; position: relative; overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .tc::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--card-hover), transparent);
+            opacity: 0; transition: opacity .25s;
+        }
+        .tc:hover {
+            border-color: var(--accent); transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .tc:hover::before { opacity: 1; }
+        .tav {
+            width: 70px; height: 70px; border-radius: 50%;
+            object-fit: cover; border: 3px solid var(--surface);
+            box-shadow: 0 0 0 2px var(--border); flex-shrink: 0;
+            transition: all .25s; z-index: 2; background: var(--bg);
+        }
+        .tc:hover .tav { box-shadow: 0 0 0 2px var(--accent); }
+        .tinfo { flex: 1; min-width: 0; z-index: 2; }
+        .tinfo h3 {
+            font-size: 1.1rem; font-weight: 700; margin-bottom: 4px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text);
+        }
+        .tinfo p { font-size: .8rem; color: var(--soft); line-height: 1.4; font-weight: 600; }
+        .tfol {
+            font-size: .75rem; color: var(--accent3);
+            font-family: 'Space Mono', monospace; margin-top: 8px;
+            font-weight: 700; display: inline-block;
+            background: var(--adim); padding: 2px 8px; border-radius: 6px;
+        }
+
+        .ph {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; padding: 40px 0 32px;
+            position: relative; margin-bottom: 32px;
+        }
+        .ph::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 1px; background: linear-gradient(90deg, transparent, var(--border2), transparent);
+        }
+        .pring {
+            width: 130px; height: 130px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            padding: 4px; margin-bottom: 20px;
+            box-shadow: 0 12px 32px rgba(245, 158, 11, 0.25);
+        }
+        .pring img {
+            width: 100%; height: 100%; border-radius: 50%;
+            object-fit: cover; display: block;
+            background: var(--surface); border: 3px solid var(--surface);
+        }
+        .pname { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 3px; margin-bottom: 12px; color: var(--text); }
+        .pintro { font-size: .95rem; color: var(--soft); max-width: 600px; line-height: 1.6; font-weight: 500; }
+
+        .tabs {
+            display: flex; gap: 8px; background: var(--border);
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 6px; margin-bottom: 32px;
+        }
+        .tb {
+            flex: 1; padding: 12px 0; background: none; border: none;
+            color: var(--muted); font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+            cursor: pointer; border-radius: 8px; transition: all .2s;
+        }
+        .tb:hover { color: var(--text); }
+        .tb.active { background: var(--surface); color: var(--accent3); box-shadow: var(--shadow-sm); }
+
+        .cg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .cc {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden; cursor: pointer;
+            transition: all .25s; position: relative; box-shadow: var(--shadow-sm);
+        }
+        .cc:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .cth { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--surface2); }
+        .ci { padding: 16px; }
+        .ci h3 { font-size: 1rem; font-weight: 700; line-height: 1.4; margin-bottom: 8px; color: var(--text); }
+        .cm { font-size: .75rem; color: var(--muted); font-family: 'Space Mono', monospace; font-weight: 600; }
+
+        .acb {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(255,255,255,.9); border: 1px solid var(--border);
+            color: var(--text); padding: 6px 14px; border-radius: 24px;
+            font-size: .75rem; font-family: 'Rajdhani', sans-serif; font-weight: 700;
+            cursor: pointer; transition: all .2s; backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .acb:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .acb.saved { background: var(--green); border-color: var(--green); color: #fff; }
+
+        .ll { display: flex; flex-direction: column; gap: 12px; }
+        .lc {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 20px 24px; transition: all .2s;
+            position: relative; overflow: hidden; box-shadow: var(--shadow-sm);
+        }
+        .lc::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--accent3));
+            border-radius: 4px 0 0 4px; opacity: 0; transition: opacity .2s;
+        }
+        .lc:hover {
+            border-color: var(--accent); background: var(--card-hover);
+            transform: translateY(-2px); box-shadow: var(--shadow-md);
+        }
+        .lc:hover::before { opacity: 1; }
+        .lnum {
+            font-size: .7rem; color: var(--accent3);
+            font-family: 'Space Mono', monospace; letter-spacing: 1px;
+            font-weight: 700; margin-bottom: 8px;
+        }
+        .lt { font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 12px; color: var(--text); }
+        .lm {
+            display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+            font-size: .8rem; color: var(--muted); font-family: 'Space Mono', monospace;
+            margin-bottom: 16px; font-weight: 600;
+        }
+        .la { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .bw {
+            display: flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            color: #fff; border: none; padding: 10px 24px; border-radius: 12px;
+            font-family: 'Rajdhani', sans-serif; font-size: .95rem;
+            font-weight: 700; letter-spacing: .5px; cursor: pointer;
+            transition: all .2s; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+        }
+        .bw:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); }
+
+        .bp {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--surface); color: var(--accent2);
+            border: 2px solid var(--accent2); padding: 9px 24px; border-radius: 12px;
+            font-family: 'Rajdhani', sans-serif; font-size: .95rem;
+            font-weight: 700; cursor: pointer; text-decoration: none; transition: all .2s;
+        }
+        .bp:hover { background: var(--accent2); color: #fff; transform: translateY(-2px); }
+
+        .bb {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--surface); border: 2px solid var(--border);
+            color: var(--soft); padding: 10px 20px; border-radius: 12px;
+            cursor: pointer; font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem; font-weight: 700; margin-bottom: 24px;
+            transition: all .2s; box-shadow: var(--shadow-sm);
+        }
+        .bb:hover { border-color: var(--accent); color: var(--accent3); background: var(--card-hover); }
+
+        .mch { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .mcc {
+            font-size: .8rem; color: var(--accent3); font-weight: 700;
+            font-family: 'Space Mono', monospace; background: var(--adim);
+            padding: 6px 16px; border-radius: 20px;
+        }
+        .mcg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .mcard {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden; cursor: pointer;
+            transition: all .25s; position: relative; box-shadow: var(--shadow-sm);
+        }
+        .mcard:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .mth { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--surface2); }
+        .minfo { padding: 16px; }
+        .minfo h3 { font-size: .95rem; font-weight: 700; line-height: 1.4; color: var(--text); }
+        .mrm {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(255,255,255,.9); border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444; width: 34px; height: 34px; border-radius: 50%;
+            font-size: .9rem; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: all .2s; backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .mrm:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+        #vm {
+            position: fixed; inset: 0; background: #0f172a;
+            z-index: 1000; display: none; flex-direction: column;
+        }
+        #vm.active { display: flex; }
+        #vtb {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 20px; background: #020617;
+            border-bottom: 1px solid #1e293b; flex-shrink: 0;
+        }
+        #vtitle {
+            font-size: .9rem; color: #f8fafc; font-family: 'Space Mono', monospace;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            max-width: calc(100vw - 80px);
+        }
+        #vcl {
+            background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+            color: #fff; width: 38px; height: 38px; border-radius: 50%;
+            font-size: 1.1rem; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; transition: all .2s;
+        }
+        #vcl:hover { background: rgba(239,68,68,.3); border-color: rgba(239,68,68,.6); color: #fca5a5; }
+        #vmi { flex: 1; width: 100%; position: relative; background: #000; display: flex; align-items: center; justify-content: center; }
+        #vplayer { width: 100%; height: 100%; max-height: calc(100vh - 64px); outline: none; background: #000; display: block; }
+
+        .lmw { text-align: center; margin-top: 32px; }
+        .lmb {
+            background: var(--surface); border: 2px solid var(--border);
+            color: var(--text); padding: 14px 40px; border-radius: 14px;
+            font-family: 'Rajdhani', sans-serif; font-size: 1.05rem;
+            font-weight: 700; letter-spacing: 1px; cursor: pointer;
+            transition: all .2s; box-shadow: var(--shadow-sm);
+        }
+        .lmb:hover { border-color: var(--accent); color: var(--accent3); background: var(--card-hover); }
+
+        .spin {
+            width: 48px; height: 48px; border: 4px solid var(--border);
+            border-top-color: var(--accent); border-radius: 50%;
+            animation: sp .8s linear infinite; margin: 80px auto;
+        }
+        @keyframes sp { to { transform: rotate(360deg); } }
+
+        .empty { text-align: center; padding: 80px 20px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; font-weight: 600; }
+        .eic { font-size: 3rem; margin-bottom: 16px; }
+        .bc {
+            display: flex; align-items: center; gap: 10px; font-size: .8rem;
+            color: var(--muted); margin-bottom: 24px; flex-wrap: wrap;
+            font-family: 'Space Mono', monospace; font-weight: 600;
+        }
+        .bc span { color: var(--border2); }
+        .bc a { color: var(--accent3); cursor: pointer; text-decoration: none; transition: color .2s; }
+        .bc a:hover { color: var(--accent); text-decoration: underline; }
+        .nr { color: var(--muted); padding: 30px 0; font-size: 1rem; font-weight: 600; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--surface2); }
+        ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+        @media(max-width: 768px) {
+            .gg { grid-template-columns: repeat(2, 1fr); }
+            .tg { grid-template-columns: 1fr; }
+            .cg, .mcg { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media(max-width: 480px) {
+            .gg, .cg, .mcg { grid-template-columns: 1fr; }
+            .sb-logo { padding: 24px 16px; }
+            .hb h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="sbo" onclick="closeSB()"></div>
+    <div id="sb">
+        <div class="sb-logo">
+            <img src="https://learntopper.in/logo.jpg" alt="LEARN TOPPER" class="brand-img">
+            <div class="brand-text">
+                <h2>LEARN TOPPER</h2>
+                <p>STUDY SMARTER</p>
+            </div>
+        </div>
+        <nav class="sb-nav">
+            <a class="sb-tg" href="https://t.me/+DC6p3gZxYT9iMTE9" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.26 13.523l-2.956-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.036z"/>
+                </svg>
+                Join Telegram
+            </a>
+            <div class="sb-div"></div>
+            <div class="sb-lnk" id="sbl-home" onclick="showView('home');closeSB()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                Home
+            </div>
+            <div class="sb-lnk" id="sbl-mc" onclick="showView('mycourses');closeSB()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                </svg>
+                My Courses
+                <span class="sb-badge" id="sbbadge">0</span>
+            </div>
+        </nav>
+    </div>
+
+    <header>
+        <div class="hi">
+            <button id="hbg" onclick="toggleSB()"><span></span><span></span><span></span></button>
+            <div class="hb">
+                <img src="https://learntopper.in/logo.jpg" alt="LEARN TOPPER" class="hb-logo">
+                <div class="hb-text">
+                    <h1>UNACADEMY</h1>
+                    <p>Powered by LEARN TOPPER</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="main">
+        <div id="view-home">
+            <div class="sw">
+                <span class="sil">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </span>
+                <input type="text" id="gsearch" placeholder="Search goals... JEE, NEET, UPSC, SSC..." oninput="filterGoals(this)">
+                <button class="scl" id="gcl" onclick="clrGoal()">✕</button>
+            </div>
+            <p class="slb">Select Your Goal</p>
+            <div class="gg" id="gg"></div>
+        </div>
+
+        <div id="view-teachers" style="display:none">
+            <button class="bb" onclick="showView('home')">← Back to Goals</button>
+            <div class="bc" id="bc-t"></div>
+            <div class="sw" style="margin-bottom:24px">
+                <span class="sil">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </span>
+                <input type="text" id="tsearch" placeholder="Search teachers by name or subject..." oninput="filterTeachers(this)">
+                <button class="scl" id="tcl" onclick="clrTeacher()">✕</button>
+            </div>
+            <p class="slb">Choose a Teacher</p>
+            <div class="tg" id="tg"></div>
+            <div class="lmw" id="tlm" style="display:none">
+                <button class="lmb" onclick="loadMoreT()">Load More Teachers</button>
+            </div>
+        </div>
+
+        <div id="view-profile" style="display:none">
+            <button class="bb" onclick="showView('teachers')">← Back to Teachers</button>
+            <div class="bc" id="bc-p"></div>
+            <div class="ph" id="ph"></div>
+            <div class="tabs">
+                <button class="tb active" id="tp" onclick="switchTab('popular')">▶ POPULAR</button>
+                <button class="tb" id="tl" onclick="switchTab('latest')">🕓 LATEST</button>
+            </div>
+            <div class="cg" id="cg"></div>
+            <div class="lmw" id="clm" style="display:none">
+                <button class="lmb" onclick="loadMoreC()">Load More Courses</button>
+            </div>
+        </div>
+
+        <div id="view-lectures" style="display:none">
+            <button class="bb" id="lbb" onclick="showView('profile')">← Back to Courses</button>
+            <div class="bc" id="bc-l"></div>
+            <div class="ll" id="ll"></div>
+        </div>
+
+        <div id="view-mycourses" style="display:none">
+            <button class="bb" onclick="showView('home')">← Back to Home</button>
+            <div class="mch">
+                <p class="slb" style="margin:0">My Saved Courses</p>
+                <span class="mcc" id="mclbl">0 courses</span>
+            </div>
+            <div class="mcg" id="mcg"></div>
+        </div>
+    </div>
+
+    <div id="vm">
+        <div id="vtb">
+            <div id="vtitle"></div>
+            <button id="vcl" onclick="closeVid()">✕</button>
+        </div>
+        <div id="vmi">
+            <video id="vplayer" controls autoplay playsinline></video>
+        </div>
+    </div>
+
+    <script>
+        // ===== STANDALONE WORKER CONFIG (NO app-config.js NEEDED) =====
+        const WORKER = "https://unc.learn-topper.workers.dev";
+        const WORKER_HEALTH = `${WORKER}/health`;
+        const WORKER_RESOLVE = `${WORKER}/resolve`;
+        const WORKER_EXTRACT = `${WORKER}/extract`;
+        const WORKER_PROXY = `${WORKER}/proxy`;
+
+        const GOALS = {
+            "KSCGY": ["UPSC Civil Services (IAS)", "🏛️"],
+            "TMUVD": ["JEE Main & Advanced", "⚗️"],
+            "YOTUH": ["NEET UG", "🧬"],
+            "VLEMN": ["SSC Exams", "📋"],
+            "MAFGF": ["GRE", "🌍"],
+            "XNDUS": ["CAT", "📊"],
+            "TEWDQ": ["NTA UGC NET", "🎓"],
+            "RTPSX": ["Bank Exams", "🏦"],
+            "BBKWG": ["CA (Chartered Accountancy)", "💼"],
+            "MRZFY": ["Law Entrance Exams", "⚖️"],
+            "DZVHL": ["IELTS", "🗣️"],
+            "GWDPV": ["MP PSC", "🗺️"],
+            "GNFFE": ["Maharashtra PSC", "🗺️"],
+            "FHWHO": ["Punjab PSC", "🗺️"],
+            "QJEJG": ["Railway Exams", "🚂"],
+            "SCANJ": ["Rajasthan PSC", "🗺️"],
+            "XCTVJ": ["UP PSC / UPSSSC", "🗺️"],
+            "EWFJR": ["English Language", "🔤"],
+            "NJHPJ": ["Campus Placements", "💻"],
+            "SUVLV": ["Class 9", "📚"],
+            "GSZGO": ["Class 10", "📚"],
+            "GWDPZ": ["Class 11", "📚"],
+            "DOZGI": ["Personal Development", "🌟"],
+            "ZISFF": ["Tamil Nadu PSC", "🗺️"],
+            "TUNWK": ["CDS / AFCAT / CAPF", "🪖"],
+            "LGQVU": ["GMAT", "📈"],
+            "PESHE": ["GATE", "⚙️"],
+            "LVECA": ["Karnataka PSC", "🗺️"],
+            "QKHZF": ["AP PSC / Telangana PSC", "🗺️"],
+            "NVLIA": ["GATE - CSIT, DSAI", "⚙️"],
+            "ZIUBD": ["Kerala PSC", "🗺️"],
+            "RJVOD": ["Gujarat PSC", "🗺️"],
+            "UQCMN": ["West Bengal PSC", "🗺️"],
+            "JJTHM": ["DSSSB", "🏙️"],
+            "BIZXQ": ["CSIR UGC NET", "🔬"],
+            "QOIVT": ["BPSC", "🗺️"],
+            "GMXMZ": ["TET", "👩‍🏫"],
+            "IFKUZ": ["UPTET", "👩‍🏫"],
+            "PLWCX": ["Class 12 Board", "📚"],
+            "XTKHH": ["OPSC", "🗺️"],
+            "ZKXEQ": ["Haryana PSC", "🗺️"],
+            "EGKYI": ["Jammu & Kashmir PSC", "🗺️"],
+            "SIFWL": ["IIT JAM", "🔭"],
+            "SDDOC": ["NEET PG", "🩺"],
+            "WXKBF": ["MP TET", "👩‍🏫"],
+            "AELON": ["Jharkhand PSC", "🗺️"],
+            "DOKOV": ["Programming", "💻"],
+            "MCRYW": ["Company Secretary", "📑"],
+            "SWBEI": ["Rajasthan TET", "👩‍🏫"],
+            "WJWZU": ["Haryana TET", "👩‍🏫"],
+            "DANNJ": ["NDA / Airforce X-Y / Navy", "✈️"],
+            "JXGKD": ["HPPSC", "🗺️"],
+            "QFJOA": ["Engineering Services Exam", "🔧"],
+            "TPSBK": ["Foundation NTSE", "🏆"]
+        };
+
+        async function api(params) {
+            const q = new URLSearchParams(params).toString();
+            const r = await fetch(`${WORKER}?${q}`);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        }
+
+        async function proxyJson(targetUrl) {
+            const r = await fetch(`${WORKER_PROXY}?url=${encodeURIComponent(targetUrl)}`);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        }
+
+        async function extractMedia(courseOrBatchId) {
+            const r = await fetch(`${WORKER_EXTRACT}?url=${encodeURIComponent(courseOrBatchId)}`);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        }
+
+        async function resolveMedia(url) {
+            const r = await fetch(`${WORKER_RESOLVE}?url=${encodeURIComponent(url)}`);
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        }
+
+        let S = {
+            goalUid: null, goalName: null, teacher: null, tab: 'popular',
+            tOff: 0, tTotal: 0, allT: [], extraT: [],
+            cOff: 0, cTotal: 0, allC: [], fromMC: false
+        };
+
+        function toggleSB() {
+            document.getElementById('sb').classList.toggle('open');
+            document.getElementById('sbo').classList.toggle('active');
+        }
+        function closeSB() {
+            document.getElementById('sb').classList.remove('open');
+            document.getElementById('sbo').classList.remove('active');
+        }
+
+        function getMC() {
+            try { return JSON.parse(localStorage.getItem('lt_mc') || '[]'); }
+            catch { return []; }
+        }
+        function setMC(a) {
+            localStorage.setItem('lt_mc', JSON.stringify(a));
+            badge();
+        }
+        function isSaved(uid) { return getMC().some(b => b.uid === uid); }
+        function addC(uid, name, thumb) {
+            const a = getMC();
+            if (!a.some(b => b.uid === uid)) {
+                a.unshift({ uid, name, thumb });
+                setMC(a);
+                refreshBtns();
+            }
+        }
+        function remC(uid) {
+            setMC(getMC().filter(b => b.uid !== uid));
+            refreshBtns();
+            renderMC();
+        }
+        function togC(uid, name, thumb) {
+            if (isSaved(uid)) remC(uid);
+            else addC(uid, name, thumb);
+        }
+        function badge() {
+            document.getElementById('sbbadge').textContent = getMC().length;
+        }
+        function refreshBtns() {
+            document.querySelectorAll('.acb').forEach(b => {
+                const s = isSaved(b.dataset.uid);
+                b.textContent = s ? '✓ Added' : '+ My Course';
+                b.classList.toggle('saved', s);
+            });
+        }
+
+        function renderMC() {
+            const g = document.getElementById('mcg'), l = document.getElementById('mclbl'), list = getMC();
+            if (l) l.textContent = list.length + ' course' + (list.length !== 1 ? 's' : '');
+            if (!g) return;
+            if (!list.length) {
+                g.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="eic">📭</div>No saved courses yet.<br><small style="color:var(--muted)">Browse goals → teacher → tap "+ My Course"</small></div>';
+                return;
+            }
+            g.innerHTML = list.map(b =>
+                `<div class="mcard" onclick="fromMC('${b.uid}','${eJ(b.name)}','${eJ(b.thumb || '')}')">
+                    <img class="mth" src="${eH(b.thumb || '')}" alt="${eH(b.name)}" onerror="this.style.background='var(--surface2)'">
+                    <button class="mrm" onclick="event.stopPropagation();remC('${b.uid}')">✕</button>
+                    <div class="minfo"><h3>${eH(b.name)}</h3></div>
+                </div>`
+            ).join('');
+        }
+
+        function fromMC(uid, name, thumb) {
+            S.fromMC = true;
+            loadLec(uid, name, thumb, null);
+        }
+
+        function renderGoals(f = '') {
+            const g = document.getElementById('gg'), fl = f.toLowerCase();
+            const en = Object.entries(GOALS).filter(([, v]) => v[0].toLowerCase().includes(fl));
+            if (!en.length) { g.innerHTML = '<p class="nr">No goals found</p>'; return; }
+            g.innerHTML = en.map(([uid, [name, icon]]) =>
+                `<div class="gc" onclick="selGoal('${uid}','${eJ(name)}')">
+                    <span class="gi">${icon}</span>
+                    <span>${eH(name)}</span>
+                </div>`
+            ).join('');
+        }
+        function filterGoals(inp) {
+            document.getElementById('gcl').classList.toggle('vis', !!inp.value);
+            renderGoals(inp.value);
+        }
+        function clrGoal() {
+            document.getElementById('gsearch').value = '';
+            document.getElementById('gcl').classList.remove('vis');
+            renderGoals('');
+        }
+
+        async function selGoal(uid, name) {
+            S.goalUid = uid; S.goalName = name; S.tOff = 0; S.allT = []; S.extraT = [];
+            showView('teachers');
+            document.getElementById('bc-t').innerHTML = `<a onclick="showView('home')">Goals</a><span>›</span><span>${eH(name)}</span>`;
+            document.getElementById('tg').innerHTML = '<div class="spin"></div>';
+            await fetchExtraT(uid);
+            await fetchT();
+        }
+
+        const EXTRA_FALLBACK = [
+            {
+                name: "Amit Gupta",
+                username: "mitgupt-1395",
+                image: "https://static.uacdn.net/educator_new/processed_image/47C4FF69-81B0-472D-9DF2-48C2A7DF46CF_.png?q=75&auto=format,compress&w=128",
+                goal: "TMUVD",
+                subject: "Physics · JEE",
+                followers: 26000
+            },
+            {
+                name: "Sandal Agarwal",
+                username: "unacademy-user-artz952gl36v",
+                image: "https://static.uacdn.net/educator_new/processed_image/F47ED962-917B-4791-9AAB-8E28B1C7DC99_.png?q=75&auto=format,compress&w=128",
+                goal: "TMUVD",
+                subject: "Mathematics · JEE",
+                followers: 5200
+            }
+        ];
+
+        async function fetchExtraT(goalUid) {
+            let list = EXTRA_FALLBACK;
+            try {
+                const r = await fetch('./extra.json?_=' + Date.now());
+                if (r.ok) list = await r.json();
+            } catch {}
+            S.extraT = (list || []).filter(t => t.goal === goalUid).map(t => ({
+                first_name: t.name.split(' ')[0] || t.name,
+                last_name: t.name.split(' ').slice(1).join(' ') || '',
+                username: t.username,
+                avatar_v2: t.image || '',
+                avatar_v1: t.image || '',
+                avatar: t.image || '',
+                intro_photo: '',
+                topics_display: t.subject || '',
+                followers_count: t.followers || 0,
+                _isExtra: true
+            }));
+        }
+
+        function renderTG(list) {
+            const g = document.getElementById('tg');
+            if (!list.length) {
+                g.innerHTML = '<div class="empty"><div class="eic">🔍</div>No teachers found.</div>';
+                return;
+            }
+            g.innerHTML = list.map(e => {
+                const nm = `${e.first_name || ''} ${e.last_name || ''}`.trim();
+                const av = e.avatar_v2 || e.avatar_v1 || e.avatar || e.intro_photo || '';
+                const fol = parseInt(e.followers_count || 0).toLocaleString();
+                return `<div class="tc" onclick="selTeacher(${JSON.stringify(e).replace(/"/g, '&quot;')})">
+                    <img class="tav" src="${eH(av)}" alt="${eH(nm)}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(nm)}&background=f4f6f8&color=f59e0b&size=70'">
+                    <div class="tinfo">
+                        <h3>${eH(nm)}</h3>
+                        <p>${eH(e.topics_display || '')}</p>
+                        <div class="tfol">👥 ${fol} followers</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function getMergedT() {
+            const extraUsernames = new Set((S.extraT || []).map(t => (t.username || '').toLowerCase()));
+            const apiOnly = S.allT.filter(t => !extraUsernames.has((t.username || '').toLowerCase()));
+            return [...(S.extraT || []), ...apiOnly];
+        }
+
+        function filterTeachers(inp) {
+            const v = inp.value;
+            document.getElementById('tcl').classList.toggle('vis', !!v);
+            const all = getMergedT();
+            if (!v) { renderTG(all); return; }
+            const q = v.toLowerCase();
+            renderTG(all.filter(e =>
+                `${e.first_name || ''} ${e.last_name || ''}`.toLowerCase().includes(q) ||
+                (e.username || '').toLowerCase().includes(q) ||
+                (e.topics_display || '').toLowerCase().includes(q)
+            ));
+        }
+        function clrTeacher() {
+            document.getElementById('tsearch').value = '';
+            document.getElementById('tcl').classList.remove('vis');
+            renderTG(getMergedT());
+        }
+
+        async function fetchT() {
+            try {
+                // Uses your worker /proxy against Unacademy batch/lists/filter to build teachers list
+                const data = await proxyJson(
+                    `https://api-frontend.unacademy.com/api/v1/batch/lists/filter/?goal_uid=${encodeURIComponent(S.goalUid)}&limit=100&offset=${S.tOff}&type=0`
+                );
+                const batches = data.results || [];
+                S.tTotal = data.count || 0;
+                S.tOff += batches.length;
+
+                const seen = new Set(S.allT.map(x => (x.username || '').toLowerCase()));
+                batches.forEach(b => {
+                    (b.authors || []).forEach(a => {
+                        const un = (a.username || '').toLowerCase();
+                        if (!un) return;
+                        if (!seen.has(un)) {
+                            seen.add(un);
+                            S.allT.push({
+                                ...a,
+                                topics_display: b.name || '',
+                                _batches: [b]
+                            });
+                        } else {
+                            const existing = S.allT.find(x => (x.username || '').toLowerCase() === un);
+                            if (existing && existing._batches && !existing._batches.some(x => x.uid === b.uid)) {
+                                existing._batches.push(b);
+                            }
+                        }
+                    });
+                });
+
+                const combined = getMergedT();
+                if (!combined.length) {
+                    document.getElementById('tg').innerHTML = '<div class="empty"><div class="eic">😕</div>No teachers found.</div>';
+                    return;
+                }
+                renderTG(combined);
+                document.getElementById('tlm').style.display = S.tOff < S.tTotal ? 'block' : 'none';
+            } catch (e) {
+                document.getElementById('tg').innerHTML =
+                    `<div class="empty"><div class="eic">⚠️</div>Failed to load.<br><small>${eH(e.message)}</small><br><br><button class="lmb" onclick="fetchT()">Retry</button></div>`;
+            }
+        }
+        function loadMoreT() { fetchT(); }
+
+        async function selTeacher(edu) {
+            S.teacher = edu; S.tab = 'popular'; S.cOff = 0; S.allC = [];
+            showView('profile');
+            const nm = `${edu.first_name || ''} ${edu.last_name || ''}`.trim();
+            const av = edu.avatar_v2 || edu.avatar_v1 || edu.avatar || edu.intro_photo || '';
+            let intro = edu.bio || '';
+            if (!intro && edu.credentials) {
+                const t4 = (edu.credentials['4'] || []);
+                if (t4.length) intro = t4.map(c => c.title).join(' · ');
+            }
+            document.getElementById('bc-p').innerHTML =
+                `<a onclick="showView('home')">Goals</a><span>›</span><a onclick="showView('teachers')">${eH(S.goalName)}</a><span>›</span><span>${eH(nm)}</span>`;
+            document.getElementById('ph').innerHTML =
+                `<div class="pring"><img src="${eH(av)}" alt="${eH(nm)}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(nm)}&background=ffffff&color=f59e0b&size=130'"></div>
+                <div class="pname">${eH(nm)}</div>
+                ${intro ? `<div class="pintro">${eH(intro.substring(0, 280))}${intro.length > 280 ? '…' : ''}</div>` : ''}`;
+            document.getElementById('tp').classList.add('active');
+            document.getElementById('tl').classList.remove('active');
+            document.getElementById('cg').innerHTML = '<div class="spin"></div>';
+            await fetchC(true);
+        }
+
+        async function fetchC(reset = false) {
+            const g = document.getElementById('cg');
+            if (reset) { S.cOff = 0; S.allC = []; }
+            try {
+                // Uses cached batches attached to educator from /proxy
+                const raw = Array.isArray(S.teacher._batches) ? [...S.teacher._batches] : [];
+                if (S.tab === 'latest') {
+                    raw.sort((a, b) => new Date(b.starts_at || 0) - new Date(a.starts_at || 0));
+                }
+                S.allC = raw.map(b => ({
+                    uid: b.uid,
+                    name: b.name || 'Untitled',
+                    thumbnail: b.cover_photo || '',
+                    item_count: 0,
+                    language_display: (b.languages && b.languages[0] && b.languages[0].label) || ''
+                }));
+                S.cTotal = S.allC.length;
+                S.cOff = S.allC.length;
+                if (reset) g.innerHTML = '';
+                if (!S.allC.length) {
+                    g.innerHTML = '<div class="empty"><div class="eic">📭</div>No courses/batches found.</div>';
+                    document.getElementById('clm').style.display = 'none';
+                    return;
+                }
+                g.innerHTML = S.allC.map(c => {
+                    const th = c.thumbnail || '', nm = c.name || 'Untitled', uid = c.uid;
+                    const lang = c.language_display || '', sv = isSaved(uid);
+                    return `<div class="cc" onclick="loadLec('${uid}','${eJ(nm)}','${eJ(th)}',${JSON.stringify(S.teacher).replace(/"/g, '&quot;')})">
+                        <img class="cth" src="${eH(th)}" alt="${eH(nm)}" onerror="this.style.background='var(--surface2)'">
+                        <button class="acb ${sv ? 'saved' : ''}" data-uid="${uid}" onclick="event.stopPropagation();togC('${uid}','${eJ(nm)}','${eJ(th)}')">${sv ? '✓ Added' : '+ My Course'}</button>
+                        <div class="ci">
+                            <h3>${eH(nm)}</h3>
+                            <div class="cm">${eH(uid)}${lang ? ' · ' + eH(lang) : ''}</div>
+                        </div>
+                    </div>`;
+                }).join('');
+                document.getElementById('clm').style.display = 'none';
+            } catch (e) {
+                g.innerHTML = '<div class="empty"><div class="eic">⚠️</div>Failed to load courses.</div>';
+            }
+        }
+        function loadMoreC() { fetchC(false); }
+        function switchTab(tab) {
+            S.tab = tab;
+            document.getElementById('tp').classList.toggle('active', tab === 'popular');
+            document.getElementById('tl').classList.toggle('active', tab === 'latest');
+            document.getElementById('cg').innerHTML = '<div class="spin"></div>';
+            fetchC(true);
+        }
+
+        async function loadLec(uid, name, thumb, teacher) {
+            S.course = { uid, name, thumb };
+            showView('lectures');
+            const bb = document.getElementById('lbb');
+            const wasMC = S.fromMC;
+            S.fromMC = false;
+            if (wasMC) {
+                bb.onclick = () => showView('mycourses');
+                bb.textContent = '← Back to My Courses';
+            } else {
+                bb.onclick = () => showView('profile');
+                bb.textContent = '← Back to Courses';
+            }
+            const tn = teacher ? `${teacher.first_name || ''} ${teacher.last_name || ''}`.trim() : '';
+            document.getElementById('bc-l').innerHTML = wasMC
+                ? `<a onclick="showView('mycourses')">My Courses</a><span>›</span><span>${eH(name)}</span>`
+                : `<a onclick="showView('home')">Goals</a><span>›</span><a onclick="showView('teachers')">${eH(S.goalName)}</a><span>›</span><a onclick="showView('profile')">${eH(tn)}</a><span>›</span><span>${eH(name)}</span>`;
+            const ll = document.getElementById('ll');
+            ll.innerHTML = '<div class="spin"></div>';
+            try {
+                // Uses your worker /extract?url=<COURSE_OR_BATCH_ID>
+                const data = await extractMedia(uid);
+                const res = Array.isArray(data.items) ? data.items : [];
+                if (!res.length) {
+                    ll.innerHTML = '<div class="empty"><div class="eic">📭</div>No public .webm lectures found.</div>';
+                    return;
+                }
+                ll.innerHTML = res.map((item, i) => {
+                    const title = (item.title || 'Untitled').trim();
+                    const vl = item.url || '';
+                    const cat = item.category || tn || 'Unacademy';
+                    return `<div class="lc">
+                        <div class="lnum">LECTURE ${String(item.index || i + 1).padStart(2, '0')}</div>
+                        <div class="lt">${eH(title)}</div>
+                        <div class="lm"><span>👤 ${eH(cat)}</span></div>
+                        <div class="la">
+                            ${vl ? `<button class="bw" onclick="openVid('${eJ(vl)}','${eJ(title)}')">▶ Watch Online</button>` : ''}
+                            ${vl ? `<a class="bp" href="${eH(vl)}" target="_blank" rel="noopener">⬇ Download .webm</a>` : ''}
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (e) {
+                ll.innerHTML = '<div class="empty"><div class="eic">⚠️</div>Failed to load lectures. Try again.</div>';
+            }
+        }
+
+        function openVid(url, title) {
+            const vp = document.getElementById('vplayer');
+            vp.src = url;
+            document.getElementById('vtitle').textContent = title;
+            document.getElementById('vm').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            vp.play().catch(() => {});
+        }
+        function closeVid() {
+            const vp = document.getElementById('vplayer');
+            vp.pause();
+            vp.removeAttribute('src');
+            vp.load();
+            document.getElementById('vm').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVid(); });
+
+        function showView(n) {
+            ['home', 'teachers', 'profile', 'lectures', 'mycourses'].forEach(v =>
+                document.getElementById('view-' + v).style.display = v === n ? 'block' : 'none'
+            );
+            ['sbl-home', 'sbl-mc'].forEach(id => document.getElementById(id).classList.remove('active'));
+            if (n === 'home') document.getElementById('sbl-home').classList.add('active');
+            if (n === 'mycourses') { document.getElementById('sbl-mc').classList.add('active'); renderMC(); }
+            if (n !== 'teachers') {
+                const ts = document.getElementById('tsearch');
+                if (ts) { ts.value = ''; document.getElementById('tcl').classList.remove('vis'); }
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function eH(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function eJ(s) {
+            return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        renderGoals();
+        badge();
+        document.getElementById('sbl-home').classList.add('active');
+    </script>
+</body>
+</html>
+```[cite: 16]
